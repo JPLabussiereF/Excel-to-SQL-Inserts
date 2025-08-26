@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel → SQL Inserts</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Excel → SQL Inserts</h1>
+        <p>Converta seus arquivos Excel em comandos INSERT SQL</p>
+    </header>
+
+    <main class="container">
+        <div class="config-section">
+            <h2>Configuração</h2>
+            
+            <div class="form-group">
+                <label for="tableName">Nome da Tabela *</label>
+                <input type="text" id="tableName" placeholder="ex: usuarios" required>
+            </div>
+
+            <div class="form-group">
+                <label>Dialeto SQL *</label>
+                <select id="sqlDialect">
+                    <option value="mysql">MySQL</option>
+                    <option value="postgresql">PostgreSQL</option>
+                    <option value="oracle">Oracle</option>
+                    <option value="sqlite">SQLite</option>
+                </select>
+                <small>No momento, suportamos apenas MySQL, PostgreSQL, Oracle e SQLite.</small>
+            </div>
+
+            <div class="form-group">
+                <label>Colunas do Banco de Dados</label>
+                <div id="columnsContainer">
+                    <div class="column-row">
+                        <input type="text" class="column-name" placeholder="Nome da coluna">
+                        <input type="text" class="column-mapping" placeholder="Nome no banco (opcional)">
+                        <button type="button" class="remove-column" onclick="removeColumn(this)">–</button>
+                    </div>
+                </div>
+                <button type="button" id="addColumn" onclick="addColumn()">+ Adicionar Coluna</button>
+            </div>
+
+            <div class="form-group">
+                <label for="fileInput">Arquivo Excel/CSV *</label>
+                <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sheetName">Nome da Aba (opcional)</label>
+                <input type="text" id="sheetName" placeholder="Se vazio, usa a primeira aba">
+            </div>
+
+            <button type="button" id="generateBtn" onclick="generateInserts()">Gerar INSERTs</button>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h2>Resultado</h2>
+            <div id="statusInfo"></div>
+            <div id="previewContainer">
+                <div id="previewHeader" style="display: none;">
+                    <div class="preview-controls">
+                        <span id="recordCounter"></span>
+                        <div class="control-buttons">
+                            <button type="button" id="copyAllBtn" onclick="copyAllInserts()">Copiar tudo</button>
+                            <button type="button" id="viewAllBtn" onclick="toggleFullView()">Ver tudo (sem preview)</button>
+                            <button type="button" id="downloadBtn" onclick="downloadFile()">Baixar .txt</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="previewWrapper" class="result-wrapper" style="display: none;">
+                    <table id="previewTable" class="result-table"></table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast de notificação -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+        <div class="toast-content">
+            <span id="toastMessage"></span>
+            <div class="toast-buttons">
+                <a href="#resultSection" id="viewResultBtn" class="toast-btn">Ver Resultado</a>
+                <button type="button" id="downloadToastBtn" onclick="downloadFile()" class="toast-btn">Baixar .txt</button>
+                <button type="button" id="closeToastBtn" onclick="closeToast()" class="toast-close">×</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Feito com 💜 João Pedro Labussiere, sem direitos autorais.</p>
+        <div class="social-links">
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
